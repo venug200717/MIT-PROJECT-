@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="MIT Hospital Emblem">
+  <defs>
+    <linearGradient id="mitShieldGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B3B60"/>
+      <stop offset="55%" stop-color="#0E7490"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="mitSheen" x1="32" y1="4" x2="32" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mitPulse" x1="12" y1="32" x2="52" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4.5L53 12.2C54.8 12.9 56 14.6 56 16.5V31.2C56 44.8 46.2 54.4 33.4 59.2C32.5 59.5 31.5 59.5 30.6 59.2C17.8 54.4 8 44.8 8 31.2V16.5C8 14.6 9.2 12.9 11 12.2L32 4.5Z" fill="url(#mitShieldGrad)"/>
+  <path d="M32 7.5L50.5 14.3C51.6 14.7 52.5 15.8 52.5 17V31C52.5 42.6 44 51.1 32 55.6C20 51.1 11.5 42.6 11.5 31V17C11.5 15.8 12.4 14.7 13.5 14.3L32 7.5Z" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" fill="url(#mitSheen)"/>
+  <rect x="27.5" y="16" width="9" height="30" rx="2.8" fill="#FFFFFF" fill-opacity="0.96"/>
+  <rect x="17" y="26.5" width="30" height="9" rx="2.8" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M13.5 31H22.2L25.6 24.5L29.8 38.2L34.2 21.8L38.3 34.8L41.4 31H50.5" stroke="#0B3B60" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.5 31H22.2L25.6 24.5L29.8 38.2L34.2 21.8L38.3 34.8L41.4 31H50.5" stroke="url(#mitPulse)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

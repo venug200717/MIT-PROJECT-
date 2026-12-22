@@ -1,0 +1,6 @@
+NEXT_ID|1006
+1001|Ramesh Kulkarni|64|Male|Cardiology|Chest tightness and shortness of breath|1|09:10 AM
+1002|Ananya Deshmukh|28|Female|Emergency|High fever with severe dehydration|1|09:18 AM
+1003|Vikram Hegde|45|Male|Orthopedics|Suspected right wrist fracture after fall|2|09:25 AM
+1004|Meera Nair|8|Female|Pediatrics|Persistent earache and mild fever|2|09:32 AM
+1005|Suresh Gowda|52|Male|General Medicine|Routine blood pressure follow-up|3|09:40 AM

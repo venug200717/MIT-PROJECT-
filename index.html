@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIT HOSPITAL | Patient Reception &amp; Triage Desk</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Hospital Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <defs>
+              <linearGradient id="hdrShield" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0B3B60"/>
+                <stop offset="55%" stop-color="#0E7490"/>
+                <stop offset="100%" stop-color="#0D9488"/>
+              </linearGradient>
+              <linearGradient id="hdrSheen" x1="32" y1="4" x2="32" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="hdrPulse" x1="12" y1="32" x2="52" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#99F6E4"/>
+                <stop offset="50%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#5EEAD4"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 4.5L53 12.2C54.8 12.9 56 14.6 56 16.5V31.2C56 44.8 46.2 54.4 33.4 59.2C32.5 59.5 31.5 59.5 30.6 59.2C17.8 54.4 8 44.8 8 31.2V16.5C8 14.6 9.2 12.9 11 12.2L32 4.5Z" fill="url(#hdrShield)"/>
+            <path d="M32 7.5L50.5 14.3C51.6 14.7 52.5 15.8 52.5 17V31C52.5 42.6 44 51.1 32 55.6C20 51.1 11.5 42.6 11.5 31V17C11.5 15.8 12.4 14.7 13.5 14.3L32 7.5Z" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" fill="url(#hdrSheen)"/>
+            <rect x="27.5" y="16" width="9" height="30" rx="2.8" fill="#FFFFFF" fill-opacity="0.96"/>
+            <rect x="17" y="26.5" width="30" height="9" rx="2.8" fill="#FFFFFF" fill-opacity="0.96"/>
+            <path d="M13.5 31H22.2L25.6 24.5L29.8 38.2L34.2 21.8L38.3 34.8L41.4 31H50.5" stroke="#0B3B60" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.5 31H22.2L25.6 24.5L29.8 38.2L34.2 21.8L38.3 34.8L41.4 31H50.5" stroke="url(#hdrPulse)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">MIT HOSPITAL</div>
+          <div class="brand-subtitle">Patient Reception &amp; Outpatient Triage Desk</div>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="status-pill" id="connectionPill" title="Hospital desk status">
+          <span class="dot"></span>
+          <span id="connectionLabel">Desk Active</span>
+        </div>
+        <div class="clock-box">
+          <div id="liveTime" class="clock-time">--:-- --</div>
+          <div id="liveDate" class="clock-date">---</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Summary Strip -->
+    <section class="stats-grid" aria-label="Patient Overview">
+      <div class="stat-card">
+        <div class="stat-label">Total Waiting</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-hint">Patients in reception</div>
+      </div>
+      <div class="stat-card stat-emergency">
+        <div class="stat-label">Emergency</div>
+        <div class="stat-value" id="statEmergency">0</div>
+        <div class="stat-hint">Immediate care needed</div>
+      </div>
+      <div class="stat-card stat-urgent">
+        <div class="stat-label">Urgent</div>
+        <div class="stat-value" id="statUrgent">0</div>
+        <div class="stat-hint">Priority consultation</div>
+      </div>
+      <div class="stat-card stat-regular">
+        <div class="stat-label">Regular OPD</div>
+        <div class="stat-value" id="statRegular">0</div>
+        <div class="stat-hint">Standard appointment</div>
+      </div>
+      <div class="stat-card stat-discharged">
+        <div class="stat-label">Seen Today</div>
+        <div class="stat-value" id="statDischarged">0</div>
+        <div class="stat-hint">Completed consultations</div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Layout -->
+    <div class="workspace-grid">
+      <!-- Left Column: Register Patient Form -->
+      <aside class="panel register-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Register New Patient</h2>
+            <p class="panel-desc">Check in walk-in and emergency patients</p>
+          </div>
+        </div>
+
+        <form id="registerForm" class="patient-form" autocomplete="off">
+          <div class="form-group">
+            <label for="patientName">Full Name <span class="req">*</span></label>
+            <input type="text" id="patientName" placeholder="e.g., Arjun Deshpande" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientAge">Age <span class="req">*</span></label>
+              <input type="number" id="patientAge" min="0" max="120" placeholder="Years" required />
+            </div>
+            <div class="form-group">
+              <label for="patientGender">Gender</label>
+              <select id="patientGender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="patientDept">Department</label>
+            <select id="patientDept">
+              <option value="General Medicine">General Medicine</option>
+              <option value="Emergency">Emergency &amp; Trauma</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Orthopedics">Orthopedics</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Neurology">Neurology</option>
+              <option value="ENT">ENT</option>
+              <option value="Dermatology">Dermatology</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Care Urgency Level</label>
+            <div class="priority-selector" role="radiogroup" aria-label="Care Urgency Level">
+              <label class="prio-option prio-1">
+                <input type="radio" name="priority" value="1" />
+                <span>Emergency</span>
+              </label>
+              <label class="prio-option prio-2">
+                <input type="radio" name="priority" value="2" />
+                <span>Urgent</span>
+              </label>
+              <label class="prio-option prio-3">
+                <input type="radio" name="priority" value="3" checked />
+                <span>Regular</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="patientSymptoms">Chief Complaint / Notes</label>
+            <textarea id="patientSymptoms" rows="2" placeholder="Briefly describe symptoms or reason for visit..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            + Register &amp; Issue Token
+          </button>
+        </form>
+
+        <div class="panel-footer-actions">
+          <button type="button" id="resetDemoBtn" class="btn btn-ghost btn-sm">
+            Reset Sample Patients
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center & Right Area -->
+      <div class="main-column">
+        <!-- Next Patient Spotlight Banner -->
+        <section class="next-patient-card" aria-label="Next Patient Ready">
+          <div class="next-header">
+            <span class="next-eyebrow">NEXT PATIENT TO BE SEEN</span>
+            <span class="next-token" id="nextTokenBadge">No patient waiting</span>
+          </div>
+
+          <div class="next-body" id="nextPatientBody">
+            <div class="next-empty">All waiting patients have been attended to.</div>
+          </div>
+
+          <div class="next-actions">
+            <button type="button" id="callNextBtn" class="btn btn-teal">
+              Call Next Patient &amp; Complete Visit
+            </button>
+            <button type="button" id="undoBtn" class="btn btn-outline">
+              Undo Last Discharge
+            </button>
+          </div>
+        </section>
+
+        <!-- Waiting Room Queue Panel -->
+        <section class="panel queue-panel">
+          <div class="panel-header queue-header">
+            <div>
+              <h2>Waiting Room List</h2>
+              <p class="panel-desc">Ordered automatically by urgency and arrival time</p>
+            </div>
+
+            <div class="queue-controls">
+              <div class="search-wrap">
+                <input type="search" id="searchInput" placeholder="Search name, token, or department..." />
+              </div>
+              <select id="filterPriority" aria-label="Filter by urgency">
+                <option value="all">All Levels</option>
+                <option value="1">Emergency Only</option>
+                <option value="2">Urgent Only</option>
+                <option value="3">Regular Only</option>
+              </select>
+              <select id="sortSelect" aria-label="Sort waiting list">
+                <option value="priority">Sort: Urgency (Default)</option>
+                <option value="age_desc">Sort: Age (Oldest First)</option>
+                <option value="age_asc">Sort: Age (Youngest First)</option>
+                <option value="name">Sort: Name (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="patient-table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Patient Details</th>
+                  <th>Department</th>
+                  <th>Urgency</th>
+                  <th>Check-in</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="queueTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Recently Discharged Panel -->
+        <section class="panel history-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Recently Discharged</h2>
+              <p class="panel-desc">Latest completed consultations (most recent at top)</p>
+            </div>
+            <span class="count-chip" id="historyCountChip">0 records</span>
+          </div>
+
+          <div id="historyList" class="history-list">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>MIT HOSPITAL &mdash; Clinical Reception &amp; Outpatient Triage Portal</span>
+    <span>24&times;7 Emergency Helpline: 108</span>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

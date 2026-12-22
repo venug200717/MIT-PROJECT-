@@ -1,0 +1,2 @@
+998|Kavitha Rao|36|Female|General Medicine|Seasonal flu consultation|3|08:30 AM|08:55 AM
+999|Deepak Shetty|58|Male|Cardiology|Routine ECG review|2|08:45 AM|09:05 AM

@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MIT Hospital: Start Full-Stack Web Server",
+      "type": "shell",
+      "windows": {
+        "command": "python backend/server.py"
+      },
+      "osx": {
+        "command": "python3 backend/server.py"
+      },
+      "linux": {
+        "command": "python3 backend/server.py"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MIT Hospital: Compile C Engine Only",
+      "type": "shell",
+      "windows": {
+        "command": "gcc backend/hospital_engine.c -Wall -Wextra -O2 -o backend/hospital_engine.exe"
+      },
+      "osx": {
+        "command": "gcc backend/hospital_engine.c -Wall -Wextra -O2 -o backend/hospital_engine"
+      },
+      "linux": {
+        "command": "gcc backend/hospital_engine.c -Wall -Wextra -O2 -o backend/hospital_engine"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "MIT Hospital: Run Standalone C Console Demo",
+      "type": "shell",
+      "windows": {
+        "command": "gcc backend/hospital_engine.c -O2 -o backend/hospital_engine.exe && .\\backend\\hospital_engine.exe"
+      },
+      "osx": {
+        "command": "gcc backend/hospital_engine.c -O2 -o backend/hospital_engine && ./backend/hospital_engine"
+      },
+      "linux": {
+        "command": "gcc backend/hospital_engine.c -O2 -o backend/hospital_engine && ./backend/hospital_engine"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
